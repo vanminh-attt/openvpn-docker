@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  openvpn:
+    image: kylemanna/openvpn:latest
+    container_name: openvpn
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "1194:1194/udp"
+    volumes:
+      - ./data/openvpn:/etc/openvpn
+    restart: unless-stopped
+    environment:
+      - DEBUG=0
+
+  # Optional: web UI for certificate management
+  # Uncomment if needed
+  # openvpn-ui:
+  #   image: camil/openvpn-ui:latest
+  #   ports:
+  #     - "8080:8080"
